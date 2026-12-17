@@ -103,6 +103,46 @@
     }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn:not(.btn-primary):hover { border-color: var(--muted); }
+    .showcase {
+      margin-bottom: 2.5rem;
+    }
+    .showcase h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    .showcase-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .showcase-videos {
+      display: grid;
+      grid-template-columns: minmax(0, 1080fr) minmax(0, 886fr);
+      gap: 1rem;
+    }
+    .showcase-videos figure { margin: 0; }
+    .showcase-videos video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #1e1512;
+    }
+    .showcase-videos figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    @media (max-width: 540px) {
+      .showcase-videos {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 22rem;
+        margin-inline: auto;
+      }
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -169,6 +209,30 @@
         <a class="btn btn-primary" href="support.html">Support &amp; FAQ</a>
         <a class="btn" href="privacy.html">Privacy Policy</a>
       </div>
+
+      <section class="showcase" aria-labelledby="showcase-title">
+        <h2 id="showcase-title">See IncredibAle in action</h2>
+        <img class="showcase-banner"
+             src="https://pub-46274b0e5699429ca2e267ae77e93d9d.r2.dev/incredibale-play-feature-graphic.png"
+             width="1024" height="500"
+             alt="IncredibAle. A pint in your pocket." loading="lazy">
+        <div class="showcase-videos">
+          <figure>
+            <video controls playsinline preload="none" width="1080" height="1920"
+                   src="https://pub-46274b0e5699429ca2e267ae77e93d9d.r2.dev/incredibale-brand-ad-story-cut.mp4"
+                   poster="https://pub-46274b0e5699429ca2e267ae77e93d9d.r2.dev/incredibale-ad-poster.jpg"
+                   aria-label="IncredibAle cinematic ad"></video>
+            <figcaption>The cinematic ad: a virtual pint at the bar.</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="886" height="1920"
+                   src="https://pub-46274b0e5699429ca2e267ae77e93d9d.r2.dev/incredibale-app-preview-three-beat.mp4"
+                   poster="https://pub-46274b0e5699429ca2e267ae77e93d9d.r2.dev/incredibale-preview-poster.jpg"
+                   aria-label="IncredibAle app preview"></video>
+            <figcaption>App preview: tilt to sip, hold to pour, and watch the pint slosh.</figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section class="grid" aria-label="Key features">
         <div class="card">
