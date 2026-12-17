@@ -142,53 +142,28 @@ p { margin: 0 0 1rem; }
 .showcase :focus-visible { outline-color: #ffcd76; }
 .showcase-banner { width: 100%; border-radius: var(--radius); }
 .showcase-videos {
+  --video-height: min(65vh, calc(16rem * 16 / 9));
   display: grid;
-  gap: 1rem;
-}
-
-.showcase-videos figure {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
-  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
   justify-items: center;
-  gap: clamp(1.25rem, 4vw, 3.5rem);
-  margin: 0;
-  padding: clamp(1rem, 4vw, 2.5rem);
-  border: 1px solid #554034;
-  border-radius: var(--radius);
-  background: #2d211c;
+  gap: clamp(1rem, 3vw, 2rem);
 }
-
-.showcase-videos .showcase-film {
-  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
-  background: #241b17;
-}
-
-.showcase-film video { grid-column: 1; grid-row: 1; }
-.showcase-film figcaption { grid-column: 2; grid-row: 1; }
 
 .showcase-videos video {
   display: block;
-  width: 100%;
-  max-width: 16rem;
+  width: min(100%, calc(var(--video-height) * 9 / 16));
   height: auto;
-  max-height: 65vh;
   aspect-ratio: 9 / 16;
   border-radius: 0.65rem;
   background: #170f0d;
   object-fit: contain;
 }
 
-.showcase-videos figcaption { width: 100%; max-width: 33ch; color: #e1cfc0; }
-.showcase-videos h3 {
-  margin: 0 0 0.85rem;
-  color: #fff3e5;
-  font: 700 clamp(1.65rem, 4vw, 2.6rem)/1.12 Georgia, "Times New Roman", serif;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+.showcase-videos video[width="886"] {
+  width: min(100%, calc(var(--video-height) * 886 / 1920));
+  aspect-ratio: 443 / 960;
 }
-
-.showcase-videos figcaption p:last-child { margin: 0; }
 
 .grid {
   display: grid;
@@ -241,8 +216,6 @@ footer a:hover { color: var(--accent); }
 @media (max-width: 36rem) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-seal { grid-row: 1; width: 4.5rem; }
-  .showcase-videos figure, .showcase-videos .showcase-film { grid-template-columns: minmax(0, 1fr); }
-  .showcase-film video, .showcase-film figcaption { grid-column: auto; grid-row: auto; }
 }
 
 @media (max-width: 30rem) {
