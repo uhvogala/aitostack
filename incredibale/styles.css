@@ -114,6 +114,7 @@ p { margin: 0 0 1rem; }
 }
 
 .hero-seal { width: clamp(7rem, 20vw, 11rem); }
+.hero p.store-note { margin: 0.75rem 0 0; font-size: 0.875rem; color: #c9b3a3; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 .btn {
   display: inline-block;
